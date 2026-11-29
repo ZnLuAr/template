@@ -1,6 +1,6 @@
 # 选装式项目模板
 
-> status: stable · owner: ZnLuAr · updated: 2026-11-20
+> status: stable · owner: ZnLuAr · updated: 2026-11-29
 
 选装式项目模板：为工作目录下的每个新项目提供统一的分层结构、文档机制和 AI 上下文体系。本仓库自身**不开发业务**，只维护模板、脚手架和生成器。
 
@@ -51,4 +51,4 @@ template/
 
 ## 状态
 
-v0.1.0（见 [CHANGELOG.md](CHANGELOG.md)）。License 待定。
+v0.1.0（见 [CHANGELOG.md](CHANGELOG.md)）。License：[MIT](LICENSE)。

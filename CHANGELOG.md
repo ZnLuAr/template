@@ -6,6 +6,7 @@
 
 ### 新增
 
+- 采用 MIT License（见 `LICENSE`）
 - CI 脚手架实编 matrix（四语言 × 两变体，真实工具链格式 / lint / 测试 / CLI 冒烟，`scripts/check_scaffold.py` 本机同款入口）；实例化项目自带与语言规范命令对齐的 `.github/workflows/ci.yml`（check_docs + 格式检查 + lint + 测试）
 - hex 示例升级：双类型端口（Clock 查询 / GreetingLog 命令）与状态、greet / recent 两个 use case，演示完整依赖倒置；ADR-0002 同构条款改为「刻意不对称」
 
