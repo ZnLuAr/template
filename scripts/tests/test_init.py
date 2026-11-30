@@ -93,9 +93,12 @@ class InitSmokeTest(unittest.TestCase):
 
     def test_python_cls(self) -> None:
         proj = self._init("python", "demo-app", "cls")
-        self.assertTrue((proj / "src" / "demo_app" / "entry" / "cli.py").is_file())
+        self.assertTrue((proj / "src" / "demo_app" / "handler" / "cli.py").is_file())
         self.assertTrue((proj / "src" / "demo_app" / "logic" / "greeter.py").is_file())
         self.assertTrue((proj / "src" / "demo_app" / "model" / "clock.py").is_file())
+        self.assertTrue((proj / "src" / "demo_app" / "repo" / "clock.py").is_file())
+        self.assertFalse((proj / "src" / "demo_app" / "entry").exists())
+        self.assertFalse((proj / "src" / "demo_app" / "infra").exists())
         self.assertFalse((proj / "src" / "demo_app" / "service").exists())
         self.assertIn('name = "demo-app"', self._read(proj, "pyproject.toml"))
         self.assertIn("demo_app", self._read(proj, "src/demo_app/logic/greeter.py"))
@@ -119,6 +122,8 @@ class InitSmokeTest(unittest.TestCase):
         self.assertIn("module demo-app", self._read(proj, "go.mod"))
         self.assertIn("demo-app/internal/logic", self._read(proj, "cmd/demo-app/main.go"))
         self.assertTrue((proj / "internal" / "model" / "clock.go").is_file())
+        self.assertTrue((proj / "internal" / "repo" / "clock.go").is_file())
+        self.assertFalse((proj / "internal" / "infra").exists())
         self.assertFalse((proj / "internal" / "service").exists())
         self._assert_common(proj, "go", "cls")
 
@@ -133,8 +138,10 @@ class InitSmokeTest(unittest.TestCase):
 
     def test_node_both_archs(self) -> None:
         cls = self._init("node", "demo-app", "cls")
-        self.assertTrue((cls / "src" / "entry" / "cli.ts").is_file())
+        self.assertTrue((cls / "src" / "handler" / "cli.ts").is_file())
         self.assertTrue((cls / "src" / "logic" / "greeter.ts").is_file())
+        self.assertTrue((cls / "src" / "repo" / "systemClock.ts").is_file())
+        self.assertFalse((cls / "src" / "entry").exists())
         self.assertIn('"name": "demo-app"', self._read(cls, "package.json"))
         self._assert_common(cls, "node", "cls")
 
@@ -149,6 +156,8 @@ class InitSmokeTest(unittest.TestCase):
         cls = self._init("rust", "demo-app", "cls")
         self.assertTrue((cls / "src" / "main.rs").is_file())
         self.assertTrue((cls / "src" / "logic" / "greeter.rs").is_file())
+        self.assertTrue((cls / "src" / "repo" / "mod.rs").is_file())
+        self.assertFalse((cls / "src" / "infra").exists())
         self.assertIn('name = "demo_app"', self._read(cls, "Cargo.toml"))
         self.assertIn("use demo_app::", self._read(cls, "src/main.rs"))
         self._assert_common(cls, "rust", "cls")
@@ -165,7 +174,7 @@ class InitSmokeTest(unittest.TestCase):
         # 依赖 mod.rs 的 pub use 再导出；缺失即编译失败（曾为存量 bug）
         for arch, mod_pair in (
             ("cls", ("src/logic/mod.rs", "pub use greeter::Greeter")),
-            ("cls", ("src/infra/mod.rs", "pub use clock::SystemClock")),
+            ("cls", ("src/repo/mod.rs", "pub use clock::SystemClock")),
             ("hex", ("src/service/mod.rs", "pub use greeter::Greeter")),
         ):
             layer = mod_pair[0].split("/")[1]

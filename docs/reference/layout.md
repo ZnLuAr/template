@@ -1,6 +1,6 @@
 # 参考：目录与分层约定
 
-> status: stable · owner: ZnLuAr · updated: 2026-11-20
+> status: stable · owner: ZnLuAr · updated: 2026-11-30
 
 ## 两个平面
 
@@ -18,19 +18,19 @@
 
 **代码平面**（每个 scaffold 内，双变体可选，ADR-0002）：变体目录在 `scaffold/<lang>/variants/<arch>/`，实例化时由 `--arch` 选择（`cls` 默认 / `hex`；全称 `classic` / `hexagonal` 兼容），未选变体不进入项目。
 
-**cls — classic（三层式，默认）**：`entry / logic / model / infra`
+**cls — classic（三层式，默认）**：`handler / logic / model / repo`（2026-11-30 改名，原 `entry / logic / model / infra`；命名对齐传统三层习惯，见 ADR-0002）
 
 ```
-entry      入口与 adapter：参数翻译、组装注入；无业务规则
+handler    入口与 adapter：参数翻译、组装注入；无业务规则
 logic      业务逻辑与编排：事务边界、副作用顺序
 model      数据结构 + 纯规则 + 按需接口；零 IO
-infra      外部系统与技术实现
-tests/     镜像分层：unit → model/logic；integration → entry/infra
+repo       外部系统与技术实现
+tests/     镜像分层：unit → model/logic；integration → handler/repo
 ```
 
 - 铁律（唯一）：model 零 IO、不 import 任何层——不触网络、时钟、文件系统；
-- 惯例：组装只在 entry；logic 默认直接用 infra 类型（构造参数收 infra 类型，由 entry 注入）；
-- 渐进接口：某依赖出现「想测它但不想碰真实实现」或「预知要换实现」时，抽成 model 里的接口（Protocol / interface / trait），infra 提供实现——接口是按需兑现的动作，不是 day-1 的架构前提。
+- 惯例：组装只在 handler；logic 默认直接用 repo 类型（构造参数收 repo 类型，由 handler 注入）；
+- 渐进接口：某依赖出现「想测它但不想碰真实实现」或「预知要换实现」时，抽成 model 里的接口（Protocol / interface / trait），repo 提供实现——接口是按需兑现的动作，不是 day-1 的架构前提。
 
 **hex — hexagonal（四层）**：`entry / service / domain / infra`
 
@@ -46,16 +46,16 @@ tests/     镜像分层：unit → domain/service；integration → entry/infra
 
 端口分两类（示例见 scaffold）：**查询型**（读外部状态，如 `Clock`）与**命令型**（写副作用，如 `GreetingLog`）——命令型是「可替换的外部世界」的主要形态，repository / gateway 皆属此类。**驱动侧端口**（use case 接口）单入口时可省略，entry 直接依赖 service 具体类型；出现第二种传输（HTTP / 队列）时把 use case 抽成 domain 接口，entry 退为 adapter 之一。
 
-**两变体共性**：组装只发生在 entry；测试镜像分层；同一问候业务在两变体落地——cls 保持最薄形态，hex 含双类型端口与状态（刻意不对称，便于对照「hex 多买了什么」，见 ADR-0002）。
+**两变体共性**：组装只发生在入口层（cls `handler` / hex `entry`）；测试镜像分层；同一问候业务在两变体落地——cls 保持最薄形态，hex 含双类型端口与状态（刻意不对称，便于对照「hex 多买了什么」，见 ADR-0002）。
 
 ## 各语言落点对照
 
 | 层（cls / hex 对应层） | python | go | node（TS） | rust |
 |---|---|---|---|---|
-| entry | `src/__pkg_name__/entry/` | `cmd/<name>/` | `src/entry/` | `src/main.rs`（+ `entry` 逻辑内联于 main） |
+| handler / entry | `src/__pkg_name__/handler/`（hex `entry/`） | `cmd/<name>/` | `src/handler/`（hex `entry/`） | `src/main.rs`（入口逻辑内联于 main） |
 | logic / service | `logic/` 或 `service/` | `internal/{logic,service}/` | `src/{logic,service}/` | `src/{logic,service}/` |
 | model / domain | `model/` 或 `domain/` | `internal/{model,domain}/` | `src/{model,domain}/` | `src/{model,domain}/` |
-| infra | `infra/` | `internal/infra/` | `src/infra/` | `src/infra/` |
+| repo / infra | `repo/` 或 `infra/` | `internal/{repo,infra}/` | `src/{repo,infra}/` | `src/{repo,infra}/` |
 
 ## 变体选择
 
@@ -64,7 +64,7 @@ tests/     镜像分层：unit → domain/service；integration → entry/infra
 | 小工具、CRUD 密集、技术栈统一 | `cls`（默认） |
 | 业务规则复杂多变、依赖需长期可替换 | `hex` |
 
-来自传统三层（handler / logic / model / db）习惯的项目选 `cls` 几乎零翻译成本：handlers→entry、logic→logic、model 可含行为函数、db/外部 API→infra。
+来自传统三层（handler / logic / model / db）习惯的项目选 `cls` 几乎零翻译成本：handlers→handler、logic→logic、model 可含行为函数、db/外部 API→repo。
 
 ## 占位符（仅存在于模板仓库，实例化时全部替换）
 

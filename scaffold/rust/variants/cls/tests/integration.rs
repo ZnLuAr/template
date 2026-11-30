@@ -1,4 +1,4 @@
-use __pkg_name__::{infra::SystemClock, logic::Greeter};
+use __pkg_name__::{logic::Greeter, repo::SystemClock};
 
 #[test]
 fn greet_through_real_assembly() {

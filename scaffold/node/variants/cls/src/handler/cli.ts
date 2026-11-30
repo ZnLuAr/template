@@ -2,14 +2,14 @@
  * CLI 入口：参数翻译、组装依赖、输出结果；不含业务规则。
  */
 
-import { SystemClock } from "../infra/systemClock.js";
 import { Greeter } from "../logic/greeter.js";
+import { SystemClock } from "../repo/systemClock.js";
 
 /** 以给定参数运行 CLI，返回进程退出码（可测试）。 */
 export function run(argv: readonly string[]): number {
   const name = argv[0] ?? "world";
 
-  const greeter = new Greeter(new SystemClock()); // 组装只发生在 entry
+  const greeter = new Greeter(new SystemClock()); // 组装只发生在 handler
   console.log(greeter.greet(name));
   return 0;
 }

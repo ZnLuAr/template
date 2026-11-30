@@ -1,6 +1,6 @@
 # 规范：通用（跨语言）
 
-> status: stable · owner: ZnLuAr · updated: 2026-11-20
+> status: stable · owner: ZnLuAr · updated: 2026-11-30
 
 语言细节见各语言规范：`python.md` / `go.md` / `typescript.md` / `rust.md`（模板含四篇，实例化项目仅保留所用语言）；分层与目录见 [../reference/layout.md](../reference/layout.md)。
 
@@ -12,7 +12,7 @@
 
 ## 测试
 
-- 新功能与 bug 修复必须带测试：unit 覆盖规则与业务层（cls：model/logic，hex：domain/service，用 fake 替身），integration 覆盖 entry/infra；
+- 新功能与 bug 修复必须带测试：unit 覆盖规则与业务层（cls：model/logic，hex：domain/service，用 fake 替身），integration 覆盖入口层与外部实现层（cls：handler/repo，hex：entry/infra）；
 - 修复 bug 先写复现用例再修；
 - 交付时如实报告跑过的命令与结果，零匹配不等于通过。
 

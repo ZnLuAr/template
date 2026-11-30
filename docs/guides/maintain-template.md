@@ -1,6 +1,6 @@
 # 指南：模板自身的维护
 
-> status: stable · owner: ZnLuAr · updated: 2026-11-20
+> status: stable · owner: ZnLuAr · updated: 2026-11-30
 
 ## 改动类型 → 必跑验证
 

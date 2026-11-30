@@ -3,7 +3,7 @@
 use crate::model::clock::Clock;
 use crate::model::greeting::greeting_for;
 
-/// 问候业务逻辑；clock 由 entry 注入。
+/// 问候业务逻辑；clock 由 main 注入。
 pub struct Greeter<C: Clock> {
     clock: C,
 }

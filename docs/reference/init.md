@@ -1,6 +1,6 @@
 # 参考：scripts/init.py
 
-> status: stable · owner: ZnLuAr · updated: 2026-11-20
+> status: stable · owner: ZnLuAr · updated: 2026-11-30
 
 ## 用法
 

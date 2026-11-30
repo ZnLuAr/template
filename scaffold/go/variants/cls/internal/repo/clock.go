@@ -1,5 +1,5 @@
-// Package infra 存放外部系统与 model 接口的实现。
-package infra
+// Package repo 存放外部系统与 model 接口的实现。
+package repo
 
 import (
 	"time"

@@ -1,4 +1,4 @@
-// Package logic 编排业务规则与外部能力，不关心 infra 的具体实现。
+// Package logic 编排业务规则与外部能力，不关心 repo 的具体实现。
 package logic
 
 import (
@@ -10,7 +10,7 @@ type Greeter struct {
 	clock model.Clock
 }
 
-// NewGreeter 构造 Greeter；clock 由 entry 注入。
+// NewGreeter 构造 Greeter；clock 由 cmd/ 注入。
 func NewGreeter(clock model.Clock) *Greeter {
 	return &Greeter{clock: clock}
 }

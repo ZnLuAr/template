@@ -62,9 +62,10 @@ def make_venv(d: Path) -> Path | None:
     return d / bin_dir / ("python.exe" if os.name == "nt" else "python")
 
 
-def steps(lang: str, py: Path) -> list[tuple[str, list[str], bool]]:
+def steps(lang: str, py: Path, arch: str) -> list[tuple[str, list[str], bool]]:
     """(标签, 命令, 是否要求 stdout 为空)；cwd 为实例化后的项目根。"""
     py_s = str(py)
+    entry_dir = "handler" if arch == "cls" else "entry"  # 入口层目录名随变体
     if lang == "python":
         pkg = _init.normalize_package(NAME)
         return [
@@ -73,7 +74,7 @@ def steps(lang: str, py: Path) -> list[tuple[str, list[str], bool]]:
             ("格式检查", [py_s, "-m", "ruff", "format", "--check", "src", "tests"], False),
             ("lint", [py_s, "-m", "ruff", "check", "src", "tests"], False),
             ("测试", [py_s, "-m", "pytest"], False),
-            ("CLI 冒烟", [py_s, "-m", f"{pkg}.entry.cli", "Ada"], False),
+            ("CLI 冒烟", [py_s, "-m", f"{pkg}.{entry_dir}.cli", "Ada"], False),
         ]
     if lang == "go":
         go, gofmt = tool("go"), tool("gofmt")
@@ -91,7 +92,7 @@ def steps(lang: str, py: Path) -> list[tuple[str, list[str], bool]]:
             ("类型检查", [npm, "run", "typecheck"], False),
             ("测试", [npm, "test"], False),
             ("构建", [npm, "run", "build"], False),
-            ("CLI 冒烟", [node, "dist/entry/cli.js", "Ada"], False),
+            ("CLI 冒烟", [node, f"dist/{entry_dir}/cli.js", "Ada"], False),
         ]
     cargo = tool("cargo")
     return [
@@ -132,7 +133,7 @@ def verify_lang(lang: str, tmp: Path) -> bool:
             lang_ok = False
             continue
         arch_ok = True
-        for label, argv, expect_empty in steps(lang, venv or Path(sys.executable)):
+        for label, argv, expect_empty in steps(lang, venv or Path(sys.executable), arch):
             code, out, err = run(argv, proj)
             # 空校验只看 stdout：stderr 允许出现告警（如工具链版本提示）
             if code != 0 or (expect_empty and out.strip() != ""):

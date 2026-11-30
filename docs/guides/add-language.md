@@ -1,13 +1,13 @@
 # 指南：新增一种语言脚手架
 
-> status: stable · owner: ZnLuAr · updated: 2026-11-20
+> status: stable · owner: ZnLuAr · updated: 2026-11-30
 
 按清单执行，全部完成前不算加完：
 
-1. **建目录** `scaffold/<lang>/`，分层变体落地遵守 ADR-0002：`variants/cls/`（entry/logic/model/infra）与 `variants/hex/`（entry/service/domain/infra）两套都要，按该语言惯例映射目录名；
-2. **工具链配置**（放语言根，两变体共享）：构建 + 测试 + lint/format 三件套的最小可用配置（零第三方运行时依赖优先，Greeter 示例用标准库实现），外加 `.github/workflows/ci.yml`（项目侧 CI：check_docs + 格式检查 + lint + 测试，命令照抄本篇规范表）；
-3. **同构示例**：两变体各移植 Greeter 示例（规则层纯策略 + Clock、业务层编排、infra 实现、entry 组装），与其他语言同变体者同构（都注入 + fake）；
-4. **测试镜像**：unit 覆盖规则与业务层（cls：model/logic；hex：domain/service，均含 fake Clock），integration 覆盖 entry；
+1. **建目录** `scaffold/<lang>/`，分层变体落地遵守 ADR-0002：`variants/cls/`（handler/logic/model/repo）与 `variants/hex/`（entry/service/domain/infra）两套都要，按该语言惯例映射目录名；
+2. **工具链配置**：构建 + 测试 + lint/format 三件套的最小可用配置（零第三方运行时依赖优先，Greeter 示例用标准库实现），外加 `.github/workflows/ci.yml`（项目侧 CI：check_docs + 格式检查 + lint + 测试，命令照抄本篇规范表）。配置放语言根两变体共享；**引用具体分层路径的文件除外**（如 python 的 pyproject 入口点与 justfile、node 的 justfile）——下沉到 `variants/` 各自维护；
+3. **同构示例**：两变体各移植 Greeter 示例（规则层纯策略 + Clock、业务层编排、外部实现、入口组装），与其他语言同变体者同构（都注入 + fake）；
+4. **测试镜像**：unit 覆盖规则与业务层（cls：model/logic；hex：domain/service，均含 fake Clock），integration 覆盖入口层；
 5. **语言规则段**：`scaffold/<lang>/variants/<arch>/CLAUDE.md` 各写薄段（布局、常用命令、该变体铁律、指向 standards），实例化时由 init.py 按所选变体合并进项目根 CLAUDE.md；
 6. **规范**：`docs/standards/<lang>.md`（布局按变体区分、命令、命名、禁忌）；
 7. **生成器与验收**：`scripts/init.py` 的 `LANGS` 与 `LANG_STANDARD` 映射登记新语言；`scripts/check_scaffold.py` 的 `steps()` 补该语言步骤，模板 `.github/workflows/ci.yml` 的 `scaffolds` matrix 与各语言 `setup` 步骤登记新语言；

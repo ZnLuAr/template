@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import argparse
 
-from __pkg_name__.infra.clock import SystemClock
 from __pkg_name__.logic.greeter import Greeter
+from __pkg_name__.repo.clock import SystemClock
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -13,7 +13,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("name", nargs="?", default="world", help="要问候的名字")
     args = parser.parse_args(argv)
 
-    greeter = Greeter(SystemClock())  # 组装只发生在 entry：infra 注入 logic
+    greeter = Greeter(SystemClock())  # 组装只发生在 handler：repo 注入 logic
     print(greeter.greet(args.name))
     return 0
 

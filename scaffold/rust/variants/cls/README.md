@@ -2,7 +2,7 @@
 
 > TODO: 一句话描述 __project_name__。
 
-由项目模板实例化（classic 分层：entry / logic / model / infra）。分层约定见 `docs/reference/layout.md`，AI 入口见 `CLAUDE.md`。
+由项目模板实例化（classic 分层：handler / logic / model / repo）。分层约定见 `docs/reference/layout.md`，AI 入口见 `CLAUDE.md`。
 
 ## 快速开始
 
@@ -18,10 +18,10 @@ cargo run -- Ada                    # 运行 CLI
 
 ```
 src/
-├── main.rs      # entry：参数翻译、组装注入
+├── main.rs      # handler：参数翻译、组装注入
 ├── lib.rs       # 模块声明
 ├── logic/       # 业务逻辑与编排
 ├── model/       # 数据 + 纯规则 + 按需接口（零 IO）
-└── infra/       # 外部系统实现（时钟、存储、外部 API）
+└── repo/        # 外部系统实现（时钟、存储、外部 API）
 tests/           # integration（走真实组装路径）
 ```

@@ -12,15 +12,17 @@
 
 | | `--arch cls`（classic，默认） | `--arch hex`（hexagonal） |
 |---|---|---|
-| 目录 | `entry / logic / model / infra` | `entry / service / domain / infra` |
+| 目录 | `handler / logic / model / repo` | `entry / service / domain / infra` |
 | 铁律 | model 零 IO、不 import 任何层 | `entry → service → domain`；`infra → domain`；其余方向禁止 |
-| 接口角色 | 测试与替换的**按需工具**：logic 默认直接用 infra 类型，要替身测试或预知换实现时才抽 model 接口（渐进条款） | **架构前提**：所有外部依赖经端口，domain 定义、infra 实现、依赖倒置 |
-| 命名来源 | 传统三层（handler/logic/model/db）习惯，技术角色自解释 | 六边形架构行业词汇，与 DDD 文献对齐 |
+| 接口角色 | 测试与替换的**按需工具**：logic 默认直接用 repo 类型，要替身测试或预知换实现时才抽 model 接口（渐进条款） | **架构前提**：所有外部依赖经端口，domain 定义、infra 实现、依赖倒置 |
+| 命名来源 | 传统三层习惯：handler / logic / model / repo 与使用者既有命名零翻译 | 六边形架构行业词汇，与 DDD 文献对齐 |
 | 适配场景 | 小工具、CRUD 密集、技术栈统一 | 业务规则复杂多变、依赖需长期可替换 |
 
 全称 `classic` / `hexagonal` 作为 `--arch` 的兼容别名保留。
 
-**共性规则**（两变体相同）：组装只在 entry（infra 实例的构造与注入不进 logic/service）；测试镜像分层（unit 覆盖规则与业务层，integration 覆盖入口与外部系统）；同一问候业务在两变体落地，作为活文档。示例形态**刻意不对称**（2026-11-13 修订）：cls 保持最薄形态（单查询依赖注入即可测）；hex 演示双类型端口（查询 `Clock` + 命令 `GreetingLog`）、状态与两个 use case（greet / recent），让「选 hex 多买了什么」在代码里可见——修订起因是过薄的示例让 service/domain 分界与端口价值模糊。驱动侧端口（use case 接口）不进示例：单入口时省略，出现第二种传输时再抽成 domain 接口（条款见 `docs/reference/layout.md`）。
+**2026-11-30 修订（cls 层名对齐）**：cls 目录名由 `entry / logic / model / infra` 改为 `handler / logic / model / repo`——建立 cls 的初衷就是以自己熟悉的传统三层方式命名常用架构，原名反而是行业概念词带来的翻译税；hex 保持行业词汇不动。直接切换、未留旧目录别名（0.x 早期不兼容自由）。引用分层路径的共享配置（python 的 pyproject 入口点与 justfile、node 的 justfile）相应下沉到各变体目录，其余工具链配置仍在语言根共享。
+
+**共性规则**（两变体相同）：组装只在入口层（cls `handler` / hex `entry`；repo / infra 实例的构造与注入不进 logic/service）；测试镜像分层（unit 覆盖规则与业务层，integration 覆盖入口与外部系统）；同一问候业务在两变体落地，作为活文档。示例形态**刻意不对称**（2026-11-13 修订）：cls 保持最薄形态（单查询依赖注入即可测）；hex 演示双类型端口（查询 `Clock` + 命令 `GreetingLog`）、状态与两个 use case（greet / recent），让「选 hex 多买了什么」在代码里可见——修订起因是过薄的示例让 service/domain 分界与端口价值模糊。驱动侧端口（use case 接口）不进示例：单入口时省略，出现第二种传输时再抽成 domain 接口（条款见 `docs/reference/layout.md`）。
 
 **默认值取 cls**：模板的主要实例化场景是小项目，痛点在过度设计；复杂项目显式指定 `hex`。
 

@@ -15,6 +15,10 @@
 - rust 两变体缺层模块 `pub use` 再导出导致 main / tests 短路径解析失败的存量编译断裂（初始提交即存在，结构性门禁不编译代码故未暴露）；约定写入 rust.md，冒烟测试钉住
 - init.py 实例化语义：scaffold 与根资产同名目录合并（`.github/`），同名文件报错拒绝静默覆盖
 
+### 变更
+
+- cls 分层目录名改为 `handler / logic / model / repo`（原 `entry / logic / model / infra`），对齐传统三层命名习惯（ADR-0002 2026-11-30 修订）；直接切换、不留旧目录别名，引用分层路径的配置（pyproject 入口点、justfile run）下沉到各变体目录
+
 ## [0.1.0] - 2026-11-09
 
 ### 新增

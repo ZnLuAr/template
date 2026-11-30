@@ -1,6 +1,6 @@
-"""entry.cli 的集成测试：走真实组装路径（SystemClock + Greeter）。"""
+"""handler.cli 的集成测试：走真实组装路径（SystemClock + Greeter）。"""
 
-from __pkg_name__.entry.cli import main
+from __pkg_name__.handler.cli import main
 
 
 def test_cli_prints_greeting_for_name(capsys) -> None:

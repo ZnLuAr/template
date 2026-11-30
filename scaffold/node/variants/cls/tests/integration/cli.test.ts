@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { run } from "../../src/entry/cli.js";
+import { run } from "../../src/handler/cli.js";
 
 describe("cli（真实组装路径）", () => {
   afterEach(() => {
