@@ -23,6 +23,7 @@
 - [ ] 新增文档已登记 `docs/index.md`，`check_docs.py` 通过
 - [ ] 分层合规：按本项目变体（cls：model 零 IO；hex：`entry → service → domain`、`infra → domain`；frontend：组装只在 app、IO 只在 shared/api，见 `docs/reference/layout.md` 与 `docs/standards/frontend.md`）
 - [ ] 模板仓库内无占位符残留、无业务代码混入
+- [ ] 公开措辞中性（ADR-0005）：无其它项目指称与架构归因，全局层只用类别指称
 - [ ] 规则没有「顺手」抄进 CLAUDE.md 正文（本体只在 docs/，见 ADR-0003）
 
 ## 文档同步契约表
@@ -39,5 +40,6 @@
 ## 行文约定
 
 - 文档用中文；代码、路径、术语保留原文；
+- 公开措辞中性（ADR-0005）：非 ADR 文档不提使用者的其它项目，ADR 至多用「使用者的其它项目」存在性指称；
 - 每篇文档标题下保持 `> status: … · owner: … · updated: YYYY-MM-DD` 头部行；
 - 文档中的结论区分事实 / 推断 / 待验证；系统地图注明最近核实日期。

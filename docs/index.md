@@ -14,6 +14,7 @@
 - [adr/0002-layering-variants.md](architecture/adr/0002-layering-variants.md) — 代码分层双变体可选（cls 三层式 / hex 四层）
 - [adr/0003-docs-as-single-source-of-truth.md](architecture/adr/0003-docs-as-single-source-of-truth.md) — docs/ 作为人机共读的单一事实源
 - [adr/0004-frontend-scaffold.md](architecture/adr/0004-frontend-scaffold.md) — 前端脚手架：框架双变体（react / vue）与强规范
+- [adr/0005-architecture-independence.md](architecture/adr/0005-architecture-independence.md) — 模板架构独立与公开措辞中性
 
 ## guides — 操作指南（how-to）
 

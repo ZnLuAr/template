@@ -5,6 +5,7 @@
 ## 硬边界
 
 - 不在本仓库直接开发业务项目；新项目一律用 `scripts/init.py` 实例化（见 `docs/guides/instantiate.md`）。
+- 公开仓库措辞中性（ADR-0005）：模板是所有仓库的模板，**不以任何仓库为架构归因**——非 ADR 文档（含提交信息）不提使用者的其它项目；ADR 至多用「使用者的其它项目」存在性指称；决策以通用理由成立；全局层只以「使用者自己的全局配置」指称。交付前 grep 复查。
 - 任何改动交付前必须通过：
   - `python scripts/check_docs.py`
   - `python -m unittest discover -s scripts/tests`

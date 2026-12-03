@@ -2,7 +2,7 @@
 
 > status: stable · owner: ZnLuAr · updated: 2026-12-03
 
-选装式项目模板：为工作目录下的每个新项目提供统一的分层结构、文档机制和 AI 上下文体系。本仓库自身**不开发业务**，只维护模板、脚手架和生成器。
+选装式项目模板：为工作目录下的每个新项目提供统一的分层结构、文档机制和 AI 上下文体系。本仓库自身**不开发业务**，只维护模板、脚手架和生成器；模板为所有仓库服务，不以任何具体仓库为架构归因（[ADR-0005](docs/architecture/adr/0005-architecture-independence.md)）。
 
 ## 它解决什么
 
@@ -45,6 +45,7 @@ template/
 - [ADR-0002](docs/architecture/adr/0002-layering-variants.md)：代码分层双变体可选（cls 三层式 / hex 四层）
 - [ADR-0003](docs/architecture/adr/0003-docs-as-single-source-of-truth.md)：docs/ 是人机共读的单一事实源，AI 入口只做路由
 - [ADR-0004](docs/architecture/adr/0004-frontend-scaffold.md)：前端脚手架——框架双变体（vue / react）与强规范（面向不熟前端的维护者）
+- [ADR-0005](docs/architecture/adr/0005-architecture-independence.md)：模板架构独立与公开措辞中性——不应依赖任何该模板生成的代码仓库
 
 ## 与全局配置的关系
 

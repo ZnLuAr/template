@@ -20,7 +20,7 @@
 
 全称 `classic` / `hexagonal` 作为 `--arch` 的兼容别名保留。
 
-**2026-11-30 修订（cls 层名对齐）**：cls 目录名由 `entry / logic / model / infra` 改为 `handler / logic / model / repo`——建立 cls 的初衷就是以自己熟悉的传统三层方式命名常用架构，原名反而是行业概念词带来的翻译税；hex 保持行业词汇不动。直接切换、未留旧目录别名（0.x 早期不兼容自由）。引用分层路径的共享配置（python 的 pyproject 入口点与 justfile、node 的 justfile）相应下沉到各变体目录，其余工具链配置仍在语言根共享。
+**2026-11-30 修订（cls 层名对齐）**：cls 目录名由 `entry / logic / model / infra` 改为 `handler / logic / model / repo`——建立 cls 的初衷就是用传统三层的习惯词汇命名常用架构，原名反而是行业概念词带来的翻译税；hex 保持行业词汇不动。直接切换、未留旧目录别名（0.x 早期不兼容自由）。引用分层路径的共享配置（python 的 pyproject 入口点与 justfile、node 的 justfile）相应下沉到各变体目录，其余工具链配置仍在语言根共享。
 
 **2026-12-03 补注**：选择参数由 `--arch` 更名为 `--variant`（旧名保留为隐藏别名）——ADR-0004 引入前端后，变体维度不再只有分层，参数名对齐语义；本 ADR 正文保留 `--arch` 为当时事实。
 
