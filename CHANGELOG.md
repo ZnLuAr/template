@@ -6,8 +6,10 @@
 
 ### 新增
 
+- 前端脚手架 `--lang frontend`（ADR-0004）：变体维度 = 框架——`vue`（默认）/ `react`，目录结构两变体逐字对齐（`app / features / shared/api`，沿用 既有 Vue 项目 已验证词汇），基线 Vite + 路由库多页面应用；依赖精确钉死 + `pnpm-lock.yaml` 入库 + CI `--frozen-lockfile`；铁律机器化（eslint `no-restricted-imports` / `no-restricted-globals` 与 biome 对应规则，探针验证）；规范 `docs/standards/frontend.md` 面向后端程序员（术语对照 + 门禁映射表）
+- `--arch` 更名 `--variant`（旧名保留为隐藏别名）：变体维度既有分层（cls / hex）也有框架（vue / react），参数名对齐语义
 - 采用 MIT License（见 `LICENSE`）
-- CI 脚手架实编 matrix（四语言 × 两变体，真实工具链格式 / lint / 测试 / CLI 冒烟，`scripts/check_scaffold.py` 本机同款入口）；实例化项目自带与语言规范命令对齐的 `.github/workflows/ci.yml`（check_docs + 格式检查 + lint + 测试）
+- CI 脚手架实编 matrix（五语言各变体，真实工具链格式 / lint / 测试 / 构建-CLI 冒烟，`scripts/check_scaffold.py` 本机同款入口）；实例化项目自带与语言规范命令对齐的 `.github/workflows/ci.yml`（check_docs + 格式检查 + lint + 测试）
 - hex 示例升级：双类型端口（Clock 查询 / GreetingLog 命令）与状态、greet / recent 两个 use case，演示完整依赖倒置；ADR-0002 同构条款改为「刻意不对称」
 
 ### 修复

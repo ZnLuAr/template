@@ -1,6 +1,6 @@
 # 参考：目录与分层约定
 
-> status: stable · owner: ZnLuAr · updated: 2026-11-30
+> status: stable · owner: ZnLuAr · updated: 2026-12-03
 
 ## 两个平面
 
@@ -16,7 +16,10 @@
 └── .github/                    CI 与 PR 模板（实例化项目带所选语言的 ci.yml）
 ```
 
-**代码平面**（每个 scaffold 内，双变体可选，ADR-0002）：变体目录在 `scaffold/<lang>/variants/<arch>/`，实例化时由 `--arch` 选择（`cls` 默认 / `hex`；全称 `classic` / `hexagonal` 兼容），未选变体不进入项目。
+**代码平面**（每个 scaffold 内，变体可选）：变体目录在 `scaffold/<lang>/variants/<variant>/`，实例化时由 `--variant` 选择，未选变体不进入项目。变体维度按语言（ADR-0004）——
+
+- 后端四语言为**分层变体**（ADR-0002）：`cls`（默认）/ `hex`，全称 `classic` / `hexagonal` 兼容；
+- `frontend` 为**框架变体**：`vue`（默认）/ `react`，两变体目录结构逐字对齐，仅框架语法不同。
 
 **cls — classic（三层式，默认）**：`handler / logic / model / repo`（2026-11-30 改名，原 `entry / logic / model / infra`；命名对齐传统三层习惯，见 ADR-0002）
 
@@ -48,6 +51,18 @@ tests/     镜像分层：unit → domain/service；integration → entry/infra
 
 **两变体共性**：组装只发生在入口层（cls `handler` / hex `entry`）；测试镜像分层；同一问候业务在两变体落地——cls 保持最薄形态，hex 含双类型端口与状态（刻意不对称，便于对照「hex 多买了什么」，见 ADR-0002）。
 
+**frontend — 前端（框架变体 `vue` / `react`，结构两变体相同，ADR-0004）**：`app / features/<名> / shared/api`（沿用 既有 Vue 项目 已验证词汇）
+
+```
+src/app/            装配层：main 入口、router 路由表、pages 页面；组装只发生在这里
+src/features/<名>/  功能聚拢：组件 + composable/hook + 纯逻辑（框架无关文件两变体逐字相同）
+src/shared/api/     唯一 IO 触点：httpClient 后端传输、平台能力实现
+tests/              unit → 纯逻辑与 composable/hook；component → 组件渲染（≈ 后端 integration）
+```
+
+- 铁律：组装只在 `app`；组件纯展示（props 进、事件出）；IO 只在 `shared/api`——后两条由 eslint / biome 机器强制（映射表见 `docs/standards/frontend.md`）；
+- 与后端 cls 的粗映射：`app` ≈ handler、composable/hook ≈ logic、纯逻辑与类型 ≈ model、`shared/api` ≈ repo；接口在 features 侧定义、`shared/api` 实现（≈ repo → model 的依赖方向）。
+
 ## 各语言落点对照
 
 | 层（cls / hex 对应层） | python | go | node（TS） | rust |
@@ -57,12 +72,16 @@ tests/     镜像分层：unit → domain/service；integration → entry/infra
 | model / domain | `model/` 或 `domain/` | `internal/{model,domain}/` | `src/{model,domain}/` | `src/{model,domain}/` |
 | repo / infra | `repo/` 或 `infra/` | `internal/{repo,infra}/` | `src/{repo,infra}/` | `src/{repo,infra}/` |
 
+frontend 不在此表：其变体维度是框架而非分层，与 cls 各层的粗映射见上方前端小节。
+
 ## 变体选择
 
 | 场景 | 建议 |
 |---|---|
 | 小工具、CRUD 密集、技术栈统一 | `cls`（默认） |
 | 业务规则复杂多变、依赖需长期可替换 | `hex` |
+| 浏览器应用（Vue 生态） | `frontend` + `vue`（默认） |
+| 浏览器应用（React 生态，既有 工作系同栈） | `frontend` + `react` |
 
 来自传统三层（handler / logic / model / db）习惯的项目选 `cls` 几乎零翻译成本：handlers→handler、logic→logic、model 可含行为函数、db/外部 API→repo。
 

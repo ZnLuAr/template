@@ -1,18 +1,18 @@
 # 参考：scripts/init.py
 
-> status: stable · owner: ZnLuAr · updated: 2026-11-30
+> status: stable · owner: ZnLuAr · updated: 2026-12-03
 
 ## 用法
 
 ```bash
-python scripts/init.py --name <name> --lang <lang> [--arch cls|hex] [--target <path>] [--module-path <path>] [--git]
+python scripts/init.py --name <name> --lang <lang> [--variant <v>] [--target <path>] [--module-path <path>] [--git]
 ```
 
 | 参数 | 必填 | 说明 |
 |---|---|---|
 | `--name` | 是 | 项目名，`^[a-zA-Z][a-zA-Z0-9_-]*$` |
-| `--lang` | 是 | `python` / `go` / `node` / `rust` |
-| `--arch` | 否 | 分层变体：`cls`（classic 三层式，默认）或 `hex`（hexagonal 四层）；全称 `classic` / `hexagonal` 为兼容别名 |
+| `--lang` | 是 | `python` / `go` / `node` / `rust` / `frontend` |
+| `--variant` | 否 | 变体，值域按语言：后端语言 `cls`（classic 三层式，默认）/ `hex`（hexagonal 四层）；`frontend` 为 `vue`（默认）/ `react`。旧名 `--arch` 为兼容别名 |
 | `--target` | 否 | 目标目录，默认 `../<name>`；必须不存在或为空 |
 | `--module-path` | 否 | Go module 路径，默认同 `--name` |
 | `--git` | 否 | 生成后 `git init` 并做首次提交（默认关闭：遵循「不擅自 commit」） |

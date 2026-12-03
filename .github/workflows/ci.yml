@@ -19,18 +19,18 @@ jobs:
       - name: 文档健康检查
         run: python scripts/check_docs.py
 
-      - name: 生成器冒烟测试（实例化四种语言）
+      - name: 生成器冒烟测试（实例化五种语言）
         run: python -m unittest discover -s scripts/tests -v
 
   # 真实工具链实编：结构性冒烟不编译代码，编译级断裂（如缺 pub use 再导出）只有这里能抓到
   scaffolds:
-    name: 脚手架实编（${{ matrix.lang }} × 两变体）
+    name: 脚手架实编（${{ matrix.lang }} × 各变体）
     runs-on: ubuntu-latest
     timeout-minutes: 30 # 挂死的冒烟步骤及时止损，不占满默认 6 小时
     strategy:
       fail-fast: false
       matrix:
-        lang: [python, go, node, rust]
+        lang: [python, go, node, rust, frontend]
     steps:
       # 钉完整 commit SHA，防 tag 移动带来的供应链风险（升级时改 SHA 并核对 release note）
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
@@ -45,7 +45,16 @@ jobs:
         if: matrix.lang == 'node'
         with:
           node-version: "22"
+      # frontend：pnpm 版本取各变体 package.json 的 packageManager 字段；缓存两份锁文件
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: matrix.lang == 'frontend'
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        if: matrix.lang == 'frontend'
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: scaffold/frontend/variants/*/pnpm-lock.yaml
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable 分支（2026-11 快照）
         if: matrix.lang == 'rust'
-      - name: 实例化两变体并实编验收（格式 / lint / 测试 / CLI）
+      - name: 实例化各变体并实编验收（格式 / lint / 测试 / 构建/CLI）
         run: python scripts/check_scaffold.py --lang ${{ matrix.lang }}

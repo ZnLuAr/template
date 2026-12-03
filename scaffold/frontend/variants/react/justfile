@@ -1,0 +1,24 @@
+# __project_name__（react 变体）常用命令；工具链细节见 docs/standards/frontend.md
+
+# 启动开发服务器（127.0.0.1，端口以 vite 输出为准）
+dev:
+    pnpm dev
+
+# 构建（含 tsc 类型检查）到 dist/
+build:
+    pnpm build
+
+# 单元 + 组件测试
+test:
+    pnpm test
+
+# lint 与格式化（biome check / check --write）
+lint:
+    pnpm lint
+
+fmt:
+    pnpm fmt
+
+# 仅类型检查
+typecheck:
+    pnpm typecheck

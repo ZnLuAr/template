@@ -1,6 +1,6 @@
 ---
 name: new-project
-description: 从项目模板实例化一个新项目：确认语言、分层变体与命名、运行生成器、引导初始化清单
+description: 从项目模板实例化一个新项目：确认语言、变体（分层或框架）与命名、运行生成器、引导初始化清单
 ---
 
 # 从模板实例化新项目
@@ -8,8 +8,8 @@ description: 从项目模板实例化一个新项目：确认语言、分层变�
 四个决策全部前置，缺任何一个都不开跑：
 
 1. **项目名**：`^[a-zA-Z][a-zA-Z0-9_-]*$`。由用户给出；可依用途提议候选，确认后使用，不静默填入。
-2. **语言**：`python` / `go` / `node` / `rust`。依用户请求与目标形态判断；两种都合理时附证据问一句（「这是个 Go 服务，用 go？」优于开放式提问）。
-3. **分层变体**（`--arch`）：`cls`（classic 三层式，默认）或 `hex`（hexagonal 四层）。判据：小工具、CRUD 密集、技术栈统一 → cls；业务规则复杂多变、依赖需长期可替换 → hex。拿不准就用默认 cls，不为可能不会发生的复杂度付费；用户明确要四层/端口时用 hex。
+2. **语言**：`python` / `go` / `node` / `rust` / `frontend`。依用户请求与目标形态判断；两种都合理时附证据问一句（「这是个 Go 服务，用 go？」优于开放式提问）。
+3. **变体**（`--variant`）：后端语言为分层变体——`cls`（classic 三层式，默认）或 `hex`（hexagonal 四层）；判据：小工具、CRUD 密集、技术栈统一 → cls；业务规则复杂多变、依赖需长期可替换 → hex；拿不准就用默认 cls，不为可能不会发生的复杂度付费；用户明确要四层/端口时用 hex。frontend 为框架变体——`vue`（默认）或 `react`，结构逐字对齐，按用户/团队熟悉度选，无倾向就用默认 vue。
 4. **目标路径**：默认 `../<name>`，必须不存在或为空。已存在且非空时停下交还状态，不用破坏性命令腾地方。
 
 **Done when**：四项各有一个用户确认过的值。
@@ -19,7 +19,7 @@ description: 从项目模板实例化一个新项目：确认语言、分层变�
 在模板仓库根目录，或任意目录用绝对路径：
 
 ```bash
-python /path/to/template/scripts/init.py --name <name> --lang <lang> --arch <cls|hex> --target <path>
+python /path/to/template/scripts/init.py --name <name> --lang <lang> --variant <cls|hex|vue|react> --target <path>
 ```
 
 Go 项目询问 `--module-path`（默认同项目名）。

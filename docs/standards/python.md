@@ -6,7 +6,7 @@
 
 ## 布局
 
-- 分层二选一（`--arch`，变体语义见 [../reference/layout.md](../reference/layout.md)）：cls `src/__pkg_name__/{handler,logic,model,repo}`（默认）或 hex `{entry,service,domain,infra}`；
+- 分层二选一（`--variant`，变体语义见 [../reference/layout.md](../reference/layout.md)）：cls `src/__pkg_name__/{handler,logic,model,repo}`（默认）或 hex `{entry,service,domain,infra}`；
 - `tests/{unit,integration}` 镜像分层；
 - 包名一律下划线小写（`__pkg_name__` 规范化）。
 

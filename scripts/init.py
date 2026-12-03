@@ -2,11 +2,11 @@
 """从项目模板实例化一个新项目。
 
 用法：
-    python scripts/init.py --name my-project --lang python --arch cls --target ../my-project
+    python scripts/init.py --name my-project --lang python --variant cls --target ../my-project
 
 行为（细节见 docs/reference/init.md）：
 1. 复制语言无关资产（AGENTS.md / .claude / .editorconfig / PR 模板 / check_docs.py / docs 子集）；
-2. 复制 scaffold/<lang>（工具链）与 scaffold/<lang>/variants/<arch>（分层骨架）及 scaffold/_shared 到项目根；
+2. 复制 scaffold/<lang>（工具链）与 scaffold/<lang>/variants/<variant>（变体骨架：分层或框架）及 scaffold/_shared 到项目根；
 3. 生成项目侧 docs/index.md、architecture/{contract,system-map,adr/_template}.md；
 4. 生成 CLAUDE.md：内嵌项目骨架 + 追加所选变体的语言规则段；
 5. 替换全部占位符（内容与路径）；
@@ -29,18 +29,30 @@ for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):  # Windows 管道下避免 GBK 乱码
         _stream.reconfigure(encoding="utf-8", errors="replace")
 
-LANGS = ("python", "go", "node", "rust")
-LANG_STANDARD = {"python": "python", "go": "go", "node": "typescript", "rust": "rust"}
+LANGS = ("python", "go", "node", "rust", "frontend")
+LANG_STANDARD = {"python": "python", "go": "go", "node": "typescript", "rust": "rust", "frontend": "frontend"}
 LANG_TITLE = {
     "python": "Python",
     "go": "Go",
     "node": "TypeScript / Node",
     "rust": "Rust",
+    "frontend": "前端（TypeScript / Vite）",
 }
-# 分层变体：cls = classic（三层式 entry/logic/model/infra）；hex = hexagonal（四层 entry/service/domain/infra）
-# 全称 classic / hexagonal 作为别名保留，方便文档与命令互查
-ARCHS = ("cls", "hex")
-ARCH_ALIASES = {"cls": "cls", "classic": "cls", "hex": "hex", "hexagonal": "hex"}
+# 变体按语言取值：后端四语言是分层变体（cls = classic 三层式；hex = hexagonal 四层），
+# frontend 是框架变体（react / vue，见 ADR-0004——分层语义对前端无自然形态）
+LANG_VARIANTS = {
+    "python": ("cls", "hex"),
+    "go": ("cls", "hex"),
+    "node": ("cls", "hex"),
+    "rust": ("cls", "hex"),
+    "frontend": ("react", "vue"),
+}
+VARIANT_DEFAULT = {"frontend": "vue"}  # 其余默认 cls
+VARIANT_KIND = {"frontend": "框架变体"}  # 其余「分层变体」
+VARIANT_ALIASES = {
+    "cls": "cls", "classic": "cls", "hex": "hex", "hexagonal": "hex",
+    "react": "react", "vue": "vue",
+}
 NAME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9_-]*$")
 
 ROOT_ASSETS = (
@@ -67,7 +79,7 @@ PROJECT_CLAUDE_TEMPLATE = """# CLAUDE.md — {name}
 
 ## 硬边界
 
-- 代码分层规则（classic / hexagonal 双变体，本项目所用变体见下方语言规则段）见 `docs/reference/layout.md`；违反视为缺陷。
+- 代码分层 / 结构规则（变体见下方语言规则段）见 `docs/reference/layout.md`；违反视为缺陷。
 - 新增 `docs/` 文档必须登记 `docs/index.md`，`python scripts/check_docs.py` 校验。
 - 未经用户明确要求不 commit。
 
@@ -153,8 +165,8 @@ def transform(target: Path, values: dict[str, str]) -> None:
             path.rename(path.with_name(new_name))
 
 
-def build_claude_md(root: Path, target: Path, name: str, lang: str, arch: str) -> None:
-    lang_md = (root / "scaffold" / lang / "variants" / arch / "CLAUDE.md").read_text(
+def build_claude_md(root: Path, target: Path, name: str, lang: str, variant: str) -> None:
+    lang_md = (root / "scaffold" / lang / "variants" / variant / "CLAUDE.md").read_text(
         encoding="utf-8"
     )
     lines = lang_md.splitlines(keepends=True)
@@ -169,7 +181,7 @@ def build_claude_md(root: Path, target: Path, name: str, lang: str, arch: str) -
         PROJECT_CLAUDE_TEMPLATE.format(
             name=name, standard=LANG_STANDARD[lang], title=LANG_TITLE[lang]
         ).rstrip()
-        + f"\n\n---\n\n## 语言规则：{LANG_TITLE[lang]}（{arch} 分层变体）\n\n"
+        + f"\n\n---\n\n## 语言规则：{LANG_TITLE[lang]}（{variant} {VARIANT_KIND.get(lang, '分层变体')}）\n\n"
         + body
         + "\n"
     )
@@ -216,11 +228,14 @@ def main() -> int:
     parser.add_argument("--name", required=True, help="项目名，字母开头，可含数字、-、_")
     parser.add_argument("--lang", required=True, choices=LANGS, help="语言脚手架")
     parser.add_argument(
-        "--arch",
-        default="cls",
-        type=lambda s: ARCH_ALIASES.get(s.lower(), s),
-        choices=ARCHS,
-        help="分层变体：cls/classic（三层式 entry/logic/model/infra，默认）或 hex/hexagonal（四层 entry/service/domain/infra）",
+        "--variant",
+        default=None,
+        type=lambda s: VARIANT_ALIASES.get(s.lower(), s),
+        help="变体：后端语言 cls/classic（默认）或 hex/hexagonal；frontend 为 vue（默认）或 react",
+    )
+    parser.add_argument(  # --arch 为旧名别名（历史调用兼容），新调用一律用 --variant
+        "--arch", dest="variant", default=None,
+        type=lambda s: VARIANT_ALIASES.get(s.lower(), s), help=argparse.SUPPRESS,
     )
     parser.add_argument("--target", help="目标目录（默认 ../<name>），必须不存在或为空")
     parser.add_argument("--module-path", help="Go module 路径（默认同 --name）")
@@ -231,7 +246,10 @@ def main() -> int:
     if not NAME_RE.match(name):
         fail(f"非法项目名 {name!r}：需匹配 {NAME_RE.pattern}")
     lang = args.lang
-    arch = args.arch
+    variants = LANG_VARIANTS[lang]
+    variant = args.variant or VARIANT_DEFAULT.get(lang, "cls")
+    if variant not in variants:
+        fail(f"语言 {lang} 的变体值域为 {' / '.join(variants)}，收到 {variant!r}")
 
     root = Path(__file__).resolve().parent.parent
     target = Path(args.target).resolve() if args.target else root.parent / name
@@ -251,7 +269,11 @@ def main() -> int:
         copy_asset(root, target, rel)
     copy_asset(root, target, f"docs/standards/{LANG_STANDARD[lang]}.md")
     unpack_dir(root / "scaffold" / lang, target, exclude={"variants"})  # 工具链到项目根
-    unpack_dir(root / "scaffold" / lang / "variants" / arch, target)  # 所选分层变体
+    # 变体骨架；node_modules / dist 是模板本机验收的副产品，不进新项目
+    unpack_dir(
+        root / "scaffold" / lang / "variants" / variant, target,
+        exclude={"node_modules", "dist"},
+    )
     unpack_dir(root / "scaffold" / "_shared", target)
 
     # 项目侧文档结构
@@ -262,7 +284,7 @@ def main() -> int:
     (arch_docs / "adr").mkdir()
     shutil.copy2(root / "docs/templates/adr.md", arch_docs / "adr" / "_template.md")
     write_project_index(target, lang)
-    build_claude_md(root, target, name, lang, arch)
+    build_claude_md(root, target, name, lang, variant)
 
     for rel in PROJECT_ONLY_SKILLS:
         shutil.rmtree(target / rel, ignore_errors=True)

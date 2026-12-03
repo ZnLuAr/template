@@ -13,6 +13,7 @@
 - [adr/0001-selectable-scaffold-template.md](architecture/adr/0001-selectable-scaffold-template.md) — 选装式模板形态
 - [adr/0002-layering-variants.md](architecture/adr/0002-layering-variants.md) — 代码分层双变体可选（cls 三层式 / hex 四层）
 - [adr/0003-docs-as-single-source-of-truth.md](architecture/adr/0003-docs-as-single-source-of-truth.md) — docs/ 作为人机共读的单一事实源
+- [adr/0004-frontend-scaffold.md](architecture/adr/0004-frontend-scaffold.md) — 前端脚手架：框架双变体（react / vue）与强规范
 
 ## guides — 操作指南（how-to）
 
@@ -32,6 +33,7 @@
 - [go.md](standards/go.md) — Go 规范
 - [typescript.md](standards/typescript.md) — TypeScript / Node 规范
 - [rust.md](standards/rust.md) — Rust 规范
+- [frontend.md](standards/frontend.md) — 前端规范（TypeScript / Vite；react / vue 框架变体）
 
 ## templates — 文档模板
 

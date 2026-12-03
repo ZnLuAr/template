@@ -1,4 +1,4 @@
-"""init.py 生成器冒烟测试：实例化四种语言并校验关键结构、占位符与文档健康。"""
+"""init.py 生成器冒烟测试：实例化五种语言并校验关键结构、占位符与文档健康。"""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ class InitSmokeTest(unittest.TestCase):
     def tearDown(self) -> None:
         shutil.rmtree(self.tmp, ignore_errors=True)
 
-    def _init(self, lang: str, name: str = "demo-app", arch: str = "cls", *extra: str) -> Path:
+    def _init(self, lang: str, name: str = "demo-app", variant: str = "cls", *extra: str) -> Path:
         proj = self.tmp / name
         subprocess.run(
             [
@@ -33,8 +33,8 @@ class InitSmokeTest(unittest.TestCase):
                 name,
                 "--lang",
                 lang,
-                "--arch",
-                arch,
+                "--variant",
+                variant,
                 "--target",
                 str(proj),
                 *extra,
@@ -49,7 +49,7 @@ class InitSmokeTest(unittest.TestCase):
     def _read(self, proj: Path, rel: str) -> str:
         return (proj / rel).read_text(encoding="utf-8")
 
-    def _assert_common(self, proj: Path, lang: str, arch: str = "cls") -> None:
+    def _assert_common(self, proj: Path, lang: str, variant: str = "cls") -> None:
         # 占位符零残留（路径与内容）
         for p in proj.rglob("*"):
             for tok in PLACEHOLDER_TOKENS:
@@ -61,13 +61,15 @@ class InitSmokeTest(unittest.TestCase):
                         continue
                     self.assertNotIn(tok, text, f"内容残留 {tok}: {p}")
 
-        # 未选变体不进项目
+        # 未选变体不进项目；模板本机验收的依赖副产品也不进
         self.assertFalse((proj / "variants").exists())
+        self.assertFalse((proj / "node_modules").exists())
 
         # CLAUDE.md 为项目版：标题正确、含变体标注的语言规则段与项目原则、无模板专属内容
+        kind = "框架变体" if lang == "frontend" else "分层变体"
         claude = self._read(proj, "CLAUDE.md")
         self.assertIn(f"# CLAUDE.md — {proj.name}", claude)
-        self.assertIn(f"（{arch} 分层变体）", claude)
+        self.assertIn(f"（{variant} {kind}）", claude)
         self.assertIn("项目原则", claude)
         for marker in TEMPLATE_ONLY_MARKERS:
             self.assertNotIn(marker, claude, f"项目 CLAUDE.md 混入模板专属内容：{marker}")
@@ -169,7 +171,44 @@ class InitSmokeTest(unittest.TestCase):
         self.assertFalse((hex_ / "src" / "logic").exists())
         self._assert_common(hex_, "rust", "hex")
 
-    def test_rust_layer_reexports(self) -> None:
+    def test_frontend_both_variants(self) -> None:
+        vue = self._init("frontend", "demo-app", "vue")
+        self.assertTrue((vue / "src" / "app" / "router.ts").is_file())
+        self.assertTrue((vue / "src" / "app" / "pages" / "GreetingPage.vue").is_file())
+        self.assertTrue((vue / "src" / "features" / "greeting" / "GreetingMessage.vue").is_file())
+        self.assertTrue((vue / "src" / "shared" / "api" / "httpClient.ts").is_file())
+        self.assertTrue((vue / "pnpm-lock.yaml").is_file())  # 锁文件随模板入库
+        self.assertTrue((vue / "pnpm-workspace.yaml").is_file())  # pnpm 12 设置新家
+        self.assertIn('"name": "demo-app"', self._read(vue, "package.json"))
+        self._assert_common(vue, "frontend", "vue")
+
+        react = self._init("frontend", "demo-app-react", "react")
+        self.assertTrue((react / "src" / "app" / "router.tsx").is_file())
+        self.assertTrue((react / "src" / "features" / "greeting" / "GreetingMessage.tsx").is_file())
+        self.assertFalse((react / "src" / "features" / "greeting" / "GreetingMessage.vue").exists())
+        self._assert_common(react, "frontend", "react")
+
+    def test_frontend_default_variant_is_vue(self) -> None:
+        # 不传 --variant 时 frontend 默认 vue（用户生态栈），其余语言默认 cls
+        r = subprocess.run(
+            [sys.executable, str(SCRIPTS_DIR / "init.py"), "--name", "demo-def",
+             "--lang", "frontend", "--target", str(self.tmp / "demo-def")],
+            capture_output=True, encoding="utf-8", errors="replace",
+        )
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue((self.tmp / "demo-def" / "src" / "app" / "router.ts").is_file())
+        self.assertIn("（vue 框架变体）", self._read(self.tmp / "demo-def", "CLAUDE.md"))
+
+    def test_rejects_cross_lang_variant(self) -> None:
+        # 变体值域按语言校验：frontend 不接受分层变体名
+        r = subprocess.run(
+            [sys.executable, str(SCRIPTS_DIR / "init.py"), "--name", "ok-name",
+             "--lang", "frontend", "--variant", "cls", "--target", str(self.tmp / "x")],
+            capture_output=True, encoding="utf-8", errors="replace",
+        )
+        self.assertEqual(r.returncode, 2)
+
+
         # main/tests 用层边界短路径（logic::Greeter、infra::SystemClock），
         # 依赖 mod.rs 的 pub use 再导出；缺失即编译失败（曾为存量 bug）
         for arch, mod_pair in (
@@ -184,15 +223,16 @@ class InitSmokeTest(unittest.TestCase):
 
     def test_project_ci_workflow(self) -> None:
         # 实例化项目自带与所选语言匹配的 CI（check_docs + 格式检查 + lint + 测试），PR 模板仍在
-        markers = {
-            "python": "python -m pytest",
-            "go": "go test ./...",
-            "node": "npm test",
-            "rust": "cargo test",
-        }
-        for lang, marker in markers.items():
+        cases = (
+            ("python", "cls", "python -m pytest"),
+            ("go", "cls", "go test ./..."),
+            ("node", "cls", "npm test"),
+            ("rust", "cls", "cargo test"),
+            ("frontend", "vue", "pnpm test"),
+        )
+        for lang, variant, marker in cases:
             with self.subTest(lang=lang):
-                proj = self._init(lang, f"demo-ci-{lang}", "cls")
+                proj = self._init(lang, f"demo-ci-{lang}", variant)
                 ci = self._read(proj, ".github/workflows/ci.yml")
                 self.assertIn(marker, ci)
                 self.assertIn("check_docs.py", ci)

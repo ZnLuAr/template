@@ -4,7 +4,7 @@
 
 ## 布局
 
-- `src/lib.rs` 声明模块，入口逻辑内联于 `main.rs` 时保持其薄；业务模块二选一（`--arch`，变体语义见 [../reference/layout.md](../reference/layout.md)）：cls `logic / model / repo`（默认）或 hex `service / domain / infra`；
+- `src/lib.rs` 声明模块，入口逻辑内联于 `main.rs` 时保持其薄；业务模块二选一（`--variant`，变体语义见 [../reference/layout.md](../reference/layout.md)）：cls `logic / model / repo`（默认）或 hex `service / domain / infra`；
 - unit 测试与代码同文件（`#[cfg(test)]`，Rust 惯例）；`tests/` 放 integration。
 
 ## 工具链

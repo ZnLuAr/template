@@ -1,0 +1,4 @@
+# pnpm 12 起设置从 package.json 的 pnpm 字段迁到这里（https://pnpm.io/settings）
+# esbuild 需要跑 postinstall 校验二进制；strictDepBuilds 默认 true，未放行的构建脚本会让 install 硬失败
+allowBuilds:
+  esbuild: true

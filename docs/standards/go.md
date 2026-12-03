@@ -5,7 +5,7 @@
 ## 布局
 
 - handler（cls）/ entry（hex）落在 `cmd/<name>/`（薄 main：flag 解析 + 组装）；
-- 业务层二选一（`--arch`，变体语义见 [../reference/layout.md](../reference/layout.md)）：cls `internal/{logic,model,repo}`（默认）或 hex `internal/{service,domain,infra}`，跨包可见性靠 `internal` 兜底；
+- 业务层二选一（`--variant`，变体语义见 [../reference/layout.md](../reference/layout.md)）：cls `internal/{logic,model,repo}`（默认）或 hex `internal/{service,domain,infra}`，跨包可见性靠 `internal` 兜底；
 - `tests` 不设独立目录：`*_test.go` 与被测包同目录。
 
 ## 工具链

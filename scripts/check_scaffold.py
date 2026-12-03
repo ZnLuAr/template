@@ -2,13 +2,14 @@
 """实例化脚手架并用真实工具链验收（模板 CI 的本机同款命令）。
 
 用法：
-    python scripts/check_scaffold.py [--lang python|go|node|rust|all]
+    python scripts/check_scaffold.py [--lang python|go|node|rust|frontend|all]
 
-对所选语言 × 两变体（cls / hex）各实例化一个临时项目，依次执行
-格式检查 → lint → 测试 → CLI 冒烟。命令以 docs/standards/<lang>.md 工具链表为准
-（CLI 冒烟额外证明入口可组装运行——cargo test 不编译 main.rs，只有运行才覆盖）。
+对所选语言 × 各变体（后端 cls / hex；frontend 为 react / vue）实例化临时项目，
+依次执行 格式检查 → lint → 测试 → 构建/CLI 冒烟。命令以 docs/standards/<lang>.md
+工具链表为准（CLI 冒烟额外证明入口可组装运行——cargo test 不编译 main.rs，只有
+运行才覆盖；frontend 无 CLI，以 vite build 产出 dist/index.html 为冒烟）。
 python 步骤在一次性 venv 里执行，不污染运行本脚本的解释器环境。
-失败保留现场目录并退出 1；需要本机装有 go / node / cargo。
+失败保留现场目录并退出 1；需要本机装有 go / node / cargo / pnpm。
 
 仅标准库，Python 3.11+。
 """
@@ -36,8 +37,8 @@ STEP_TIMEOUT = 600  # 单步秒数上限：入口挂死（等 stdin / 死循环�
 _spec = importlib.util.spec_from_file_location("tmpl_init", SCRIPTS_DIR / "init.py")
 assert _spec is not None and _spec.loader is not None
 _init = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_init)  # 复用 LANGS / ARCHS / normalize_package，登记语言单一来源
-LANGS, ARCHS = _init.LANGS, _init.ARCHS
+_spec.loader.exec_module(_init)  # 复用 LANGS / LANG_VARIANTS / normalize_package，登记语言单一来源
+LANGS, LANG_VARIANTS = _init.LANGS, _init.LANG_VARIANTS
 
 
 def tool(cmd: str) -> str:
@@ -94,6 +95,15 @@ def steps(lang: str, py: Path, arch: str) -> list[tuple[str, list[str], bool]]:
             ("构建", [npm, "run", "build"], False),
             ("CLI 冒烟", [node, f"dist/{entry_dir}/cli.js", "Ada"], False),
         ]
+    if lang == "frontend":
+        pnpm = tool("pnpm")  # 两变体 script 同名（lint/typecheck/test/build），命令无需分叉
+        return [
+            ("安装依赖（锁文件冻结）", [pnpm, "install", "--frozen-lockfile"], False),
+            ("lint", [pnpm, "run", "lint"], False),
+            ("类型检查", [pnpm, "run", "typecheck"], False),
+            ("测试", [pnpm, "run", "test"], False),
+            ("构建", [pnpm, "run", "build"], False),
+        ]
     cargo = tool("cargo")
     return [
         ("格式检查", [cargo, "fmt", "--check"], False),
@@ -117,23 +127,23 @@ def run(argv: list[str], cwd: Path) -> tuple[int, str, str]:
 
 def verify_lang(lang: str, tmp: Path) -> bool:
     lang_ok = True
-    for arch in ARCHS:
-        proj = tmp / f"{lang}-{arch}"
-        print(f"\n== {lang} / {arch} ==")
+    for variant in LANG_VARIANTS[lang]:
+        proj = tmp / f"{lang}-{variant}"
+        print(f"\n== {lang} / {variant} ==")
         r = subprocess.run(
             [sys.executable, str(SCRIPTS_DIR / "init.py"), "--name", NAME,
-             "--lang", lang, "--arch", arch, "--target", str(proj)],
+             "--lang", lang, "--variant", variant, "--target", str(proj)],
             capture_output=True, encoding="utf-8", errors="replace",
         )
         if r.returncode != 0:
             print(f"实例化失败:\n{r.stdout}{r.stderr}")
             return False
-        venv = make_venv(tmp / f"venv-{lang}-{arch}") if lang == "python" else None
+        venv = make_venv(tmp / f"venv-{lang}-{variant}") if lang == "python" else None
         if lang == "python" and venv is None:
             lang_ok = False
             continue
         arch_ok = True
-        for label, argv, expect_empty in steps(lang, venv or Path(sys.executable), arch):
+        for label, argv, expect_empty in steps(lang, venv or Path(sys.executable), variant):
             code, out, err = run(argv, proj)
             # 空校验只看 stdout：stderr 允许出现告警（如工具链版本提示）
             if code != 0 or (expect_empty and out.strip() != ""):
@@ -144,6 +154,11 @@ def verify_lang(lang: str, tmp: Path) -> bool:
                     print("  " + detail.replace("\n", "\n  "))
                 break
             print(f"  ok   {label}")
+        if arch_ok and lang == "frontend":
+            # frontend 的冒烟 = 构建产物存在（vite build 成功且输出了入口 HTML）
+            if not (proj / "dist" / "index.html").exists():
+                arch_ok = False
+                print("  FAIL 构建产物 dist/index.html 不存在")
         if arch_ok:  # 按变体清理：失败的现场（含 venv）保留供诊断
             shutil.rmtree(proj, ignore_errors=True)
             if venv is not None:

@@ -22,6 +22,8 @@
 
 **2026-11-30 修订（cls 层名对齐）**：cls 目录名由 `entry / logic / model / infra` 改为 `handler / logic / model / repo`——建立 cls 的初衷就是以自己熟悉的传统三层方式命名常用架构，原名反而是行业概念词带来的翻译税；hex 保持行业词汇不动。直接切换、未留旧目录别名（0.x 早期不兼容自由）。引用分层路径的共享配置（python 的 pyproject 入口点与 justfile、node 的 justfile）相应下沉到各变体目录，其余工具链配置仍在语言根共享。
 
+**2026-12-03 补注**：选择参数由 `--arch` 更名为 `--variant`（旧名保留为隐藏别名）——ADR-0004 引入前端后，变体维度不再只有分层，参数名对齐语义；本 ADR 正文保留 `--arch` 为当时事实。
+
 **共性规则**（两变体相同）：组装只在入口层（cls `handler` / hex `entry`；repo / infra 实例的构造与注入不进 logic/service）；测试镜像分层（unit 覆盖规则与业务层，integration 覆盖入口与外部系统）；同一问候业务在两变体落地，作为活文档。示例形态**刻意不对称**（2026-11-13 修订）：cls 保持最薄形态（单查询依赖注入即可测）；hex 演示双类型端口（查询 `Clock` + 命令 `GreetingLog`）、状态与两个 use case（greet / recent），让「选 hex 多买了什么」在代码里可见——修订起因是过薄的示例让 service/domain 分界与端口价值模糊。驱动侧端口（use case 接口）不进示例：单入口时省略，出现第二种传输时再抽成 domain 接口（条款见 `docs/reference/layout.md`）。
 
 **默认值取 cls**：模板的主要实例化场景是小项目，痛点在过度设计；复杂项目显式指定 `hex`。
