@@ -4,7 +4,7 @@
 
 ## 背景
 
-多语言项目若各用各的目录习惯，人和 AI 每换一种语言就要重建一次导航模型；用户 全局配置 的 `core/workflow.md` §3 读代码固定沿「入口 → use case → 领域规则 → 持久化/外部系统 → 测试」的链条。本模板曾两度评估单一方案：先采用四层 `entry / service / domain / infra`（端口为架构前提），后考虑改为三层式 `entry / logic / model / infra`（接口按需引入）。两种取舍各有真实代价——四层的概念命名（domain / infra / 端口）对使用者存在持续的语义税，day-1 强制接口对多数小项目过重；三层式规则强度低，业务规则复杂多变时约束力不足。评估未收敛，决定不赌方向。
+多语言项目若各用各的目录习惯，人和 AI 每换一种语言就要重建一次导航模型；分层语义必须跨语言对齐同一条阅读链——「入口 → use case → 领域规则 → 持久化/外部系统 → 测试」。本模板曾两度评估单一方案：先采用四层 `entry / service / domain / infra`（端口为架构前提），后考虑改为三层式 `entry / logic / model / infra`（接口按需引入）。两种取舍各有真实代价——四层的概念命名（domain / infra / 端口）对使用者存在持续的语义税，day-1 强制接口对多数小项目过重；三层式规则强度低，业务规则复杂多变时约束力不足。评估未收敛，决定不赌方向。
 
 ## 决策
 
@@ -15,7 +15,7 @@
 | 目录 | `handler / logic / model / repo` | `entry / service / domain / infra` |
 | 铁律 | model 零 IO、不 import 任何层 | `entry → service → domain`；`infra → domain`；其余方向禁止 |
 | 接口角色 | 测试与替换的**按需工具**：logic 默认直接用 repo 类型，要替身测试或预知换实现时才抽 model 接口（渐进条款） | **架构前提**：所有外部依赖经端口，domain 定义、infra 实现、依赖倒置 |
-| 命名来源 | 传统三层习惯：handler / logic / model / repo 与使用者既有命名零翻译 | 六边形架构行业词汇，与 DDD 文献对齐 |
+| 命名来源 | 传统三层习惯词汇（handler / logic / model / repo） | 六边形架构行业词汇，与 DDD 文献对齐 |
 | 适配场景 | 小工具、CRUD 密集、技术栈统一 | 业务规则复杂多变、依赖需长期可替换 |
 
 全称 `classic` / `hexagonal` 作为 `--arch` 的兼容别名保留。

@@ -51,7 +51,7 @@ tests/     镜像分层：unit → domain/service；integration → entry/infra
 
 **两变体共性**：组装只发生在入口层（cls `handler` / hex `entry`）；测试镜像分层；同一问候业务在两变体落地——cls 保持最薄形态，hex 含双类型端口与状态（刻意不对称，便于对照「hex 多买了什么」，见 ADR-0002）。
 
-**frontend — 前端（框架变体 `vue` / `react`，结构两变体相同，ADR-0004）**：`app / features/<名> / shared/api`（沿用 既有 Vue 项目 已验证词汇）
+**frontend — 前端（框架变体 `vue` / `react`，结构两变体相同，ADR-0004）**：`app / features/<名> / shared/api`
 
 ```
 src/app/            装配层：main 入口、router 路由表、pages 页面；组装只发生在这里
@@ -81,7 +81,7 @@ frontend 不在此表：其变体维度是框架而非分层，与 cls 各层的
 | 小工具、CRUD 密集、技术栈统一 | `cls`（默认） |
 | 业务规则复杂多变、依赖需长期可替换 | `hex` |
 | 浏览器应用（Vue 生态） | `frontend` + `vue`（默认） |
-| 浏览器应用（React 生态，既有 工作系同栈） | `frontend` + `react` |
+| 浏览器应用（React 生态） | `frontend` + `react` |
 
 来自传统三层（handler / logic / model / db）习惯的项目选 `cls` 几乎零翻译成本：handlers→handler、logic→logic、model 可含行为函数、db/外部 API→repo。
 

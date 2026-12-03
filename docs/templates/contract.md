@@ -2,7 +2,7 @@
 
 > status: draft · owner: <owner> · updated: YYYY-MM-DD
 
-沿用 全局配置 `core/workflow.md` §2 的契约形状。实例化后第一件事：把本文件改成真实契约。
+实例化后第一件事：把本文件改成真实契约（目标 / 不做 / 所有权 / 影响面 / 验收五节）。
 
 ## 目标
 

@@ -10,14 +10,14 @@
 
 - **规则本体只在 `docs/` 写一份**（standards / reference / architecture），人与 AI 读同一份；
 - CLAUDE.md 与 AGENTS.md 是**薄路由**：使命、硬边界、任务路由表（「要做 X → 先读 Y」），总长控制在百行内；AGENTS.md 仅指向 CLAUDE.md 与 docs/index.md；
-- 可复用流程落在 `.claude/skills/`（new-project、docs-sync、restore-context），不塞进 CLAUDE.md 正文；
+- 可复用流程落在 `.claude/skills/`（new-project、docs-sync），不塞进 CLAUDE.md 正文；
 - 实例化时生成器用内嵌的项目骨架（硬边界 + 项目任务路由 + 事实源声明）拼装项目 CLAUDE.md，语言规则段来自 `scaffold/<lang>/CLAUDE.md`，其规范本体只在 `docs/standards/<lang>.md` 维护。
 
-加载层级与 全局配置 的关系：
+加载层级与用户全局配置的关系：
 
 | 层 | 载体 | 内容 |
 |---|---|---|
-| L0 全局 | 用户 全局配置 + `~/.claude/CLAUDE.md` | 跨项目工作方式（模板不重复） |
+| L0 全局 | 使用者自己的全局配置（如 `~/.claude/CLAUDE.md`） | 跨项目工作方式（模板不重复） |
 | L1 仓库根 | 项目 CLAUDE.md / AGENTS.md | 使命、硬边界、任务路由 |
 | L2 语言段 | CLAUDE.md 语言段 → `standards/<lang>.md` | 语言布局、命令、禁忌 |
 | L3 流程 | `.claude/skills/` | 任务剧本 |

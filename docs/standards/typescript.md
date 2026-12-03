@@ -2,7 +2,7 @@
 
 > status: stable · owner: ZnLuAr · updated: 2026-11-30
 
-面向 Node 工具与服务（CLI / 服务端）；浏览器应用用 `--lang frontend`（规范见 `docs/standards/frontend.md`，本文件不链接它——Node 项目不复制该文件，链接会成项目内死链），既有 工作系前端模板另见 `既有业务 monorepo`。
+面向 Node 工具与服务（CLI / 服务端）；浏览器应用用 `--lang frontend`（规范见 `docs/standards/frontend.md`，本文件不链接它——Node 项目不复制该文件，链接会成项目内死链）。
 
 ## 布局
 

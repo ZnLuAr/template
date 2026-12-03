@@ -41,8 +41,3 @@
 - [contract.md](templates/contract.md) — 项目契约模板（实例化后落在 docs/architecture/）
 - [design.md](templates/design.md) — 设计文档模板
 - [system-map.md](templates/system-map.md) — 系统地图模板
-- [context.md](templates/context.md) — 会话恢复摘要模板（对齐全局 全局配置）
-
-## context — 会话恢复点
-
-- [context/README.md](context/README.md) — 恢复摘要的用法与命名约定

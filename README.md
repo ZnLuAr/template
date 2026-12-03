@@ -32,7 +32,7 @@ cd ../my-project && python -m pytest
 template/
 ├── README.md / CHANGELOG.md     # 本说明 / 变更记录
 ├── CLAUDE.md / AGENTS.md        # AI 入口（薄路由，事实源在 docs/）
-├── .claude/                     # skills（实例化、文档同步、上下文恢复）+ 权限
+├── .claude/                     # skills（实例化、文档同步）+ 权限
 ├── docs/                        # 文档机制：索引、架构、指南、参考、规范、模板、恢复点
 ├── scaffold/                    # 各语言脚手架种子（python / go / node / rust 各含 cls / hex 分层变体；frontend 含 vue / react 框架变体；均带项目侧 ci.yml）
 ├── scripts/                     # init.py 生成器、check_docs.py 检查、check_scaffold.py 实编验收、生成器测试
@@ -41,14 +41,14 @@ template/
 
 ## 设计决策
 
-- [ADR-0001](docs/architecture/adr/0001-selectable-scaffold-template.md)：选装式独立项目形态（与工作目录下现有兄弟仓库一致）
+- [ADR-0001](docs/architecture/adr/0001-selectable-scaffold-template.md)：选装式独立项目形态（菜单 + 生成器，每项目一仓、单语言）
 - [ADR-0002](docs/architecture/adr/0002-layering-variants.md)：代码分层双变体可选（cls 三层式 / hex 四层）
 - [ADR-0003](docs/architecture/adr/0003-docs-as-single-source-of-truth.md)：docs/ 是人机共读的单一事实源，AI 入口只做路由
 - [ADR-0004](docs/architecture/adr/0004-frontend-scaffold.md)：前端脚手架——框架双变体（vue / react）与强规范（面向不熟前端的维护者）
 
 ## 与全局配置的关系
 
-跨项目的工作方式由用户的 `全局配置`（L0 全局层）提供；本模板只提供 L1 仓库层与 L2 子树层的项目侧内容，不重复全局规则。
+跨项目的工作方式由使用者自己的全局配置（L0 层）提供；本模板只提供 L1 仓库层与 L2 子树层的项目侧内容，不重复全局规则。
 
 ## 状态
 

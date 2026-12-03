@@ -64,7 +64,6 @@ ROOT_ASSETS = (
 )
 DOC_ASSETS = (
     "docs/templates",
-    "docs/context",
     "docs/reference/layout.md",
     "docs/standards/general.md",
 )
@@ -96,11 +95,10 @@ PROJECT_CLAUDE_TEMPLATE = """# CLAUDE.md — {name}
 | 本语言规范与命令 | `docs/standards/{standard}.md` |
 | 写或改文档 | `docs/index.md`、`docs/standards/general.md`（含同步契约表） |
 | 重要取舍 | 写 ADR：`docs/architecture/adr/`（从 `_template.md` 开始） |
-| 恢复上次会话 | `docs/context/` 最新恢复摘要 |
 
 ## 事实源声明
 
-本文件与 AGENTS.md 只做路由；规则本体在 `docs/`，人与 AI 共读同一份。全局工作方式（L0 层）由用户 全局配置 提供，本仓库不重复。
+本文件与 AGENTS.md 只做路由；规则本体在 `docs/`，人与 AI 共读同一份。全局工作方式（L0 层）由使用者自己的全局配置提供，本仓库不重复。
 """
 
 
@@ -214,11 +212,7 @@ def write_project_index(target: Path, lang: str) -> None:
 
 ## templates — 文档模板
 
-- [adr.md](templates/adr.md) · [contract.md](templates/contract.md) · [design.md](templates/design.md) · [system-map.md](templates/system-map.md) · [context.md](templates/context.md)
-
-## context — 会话恢复点
-
-- [context/README.md](context/README.md) — 恢复摘要的用法与命名约定
+- [adr.md](templates/adr.md) · [contract.md](templates/contract.md) · [design.md](templates/design.md) · [system-map.md](templates/system-map.md)
 """
     (target / "docs" / "index.md").write_text(content, encoding="utf-8")
 

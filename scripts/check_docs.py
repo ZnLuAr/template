@@ -5,7 +5,7 @@
 - 错误（退出码 1）：文档间死链（docs/ 全部 .md，含锚点链接）；architecture/
   guides/reference/standards 下文档未登记；ADR 编号重复。
 - 警告（不失败）：文档头部缺 status 标记；ADR 编号不连续。
-- 豁免登记：docs/templates/、docs/context/（模板与恢复点；死链仍检查）。
+- 豁免登记：docs/templates/（文档模板；死链仍检查）。
 
 仅标准库，在模板仓库与实例化项目中同构可用；可传目录参数检查任意文档树。
 """
@@ -21,7 +21,7 @@ for _stream in (sys.stdout, sys.stderr):
         _stream.reconfigure(encoding="utf-8", errors="replace")
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
-EXEMPT_PARTS = {"templates", "context"}
+EXEMPT_PARTS = {"templates"}
 LINK_RE = re.compile(r"\]\(([^)#\s]+\.md)(?:#[^)\s]*)?\)")
 ADR_NUM_RE = re.compile(r"^(\d{4})-")
 

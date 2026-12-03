@@ -6,7 +6,7 @@
 
 ### 新增
 
-- 前端脚手架 `--lang frontend`（ADR-0004）：变体维度 = 框架——`vue`（默认）/ `react`，目录结构两变体逐字对齐（`app / features / shared/api`，沿用 既有 Vue 项目 已验证词汇），基线 Vite + 路由库多页面应用；依赖精确钉死 + `pnpm-lock.yaml` 入库 + CI `--frozen-lockfile`；铁律机器化（eslint `no-restricted-imports` / `no-restricted-globals` 与 biome 对应规则，探针验证）；规范 `docs/standards/frontend.md` 面向后端程序员（术语对照 + 门禁映射表）
+- 前端脚手架 `--lang frontend`（ADR-0004）：变体维度 = 框架——`vue`（默认）/ `react`，目录结构两变体逐字对齐（`app / features / shared/api`，前端社区惯用词汇），基线 Vite + 路由库多页面应用；依赖精确钉死 + `pnpm-lock.yaml` 入库 + CI `--frozen-lockfile`；铁律机器化（eslint `no-restricted-imports` / `no-restricted-globals` 与 biome 对应规则，探针验证）；规范 `docs/standards/frontend.md` 面向后端程序员（术语对照 + 门禁映射表）
 - `--arch` 更名 `--variant`（旧名保留为隐藏别名）：变体维度既有分层（cls / hex）也有框架（vue / react），参数名对齐语义
 - 采用 MIT License（见 `LICENSE`）
 - CI 脚手架实编 matrix（五语言各变体，真实工具链格式 / lint / 测试 / 构建-CLI 冒烟，`scripts/check_scaffold.py` 本机同款入口）；实例化项目自带与语言规范命令对齐的 `.github/workflows/ci.yml`（check_docs + 格式检查 + lint + 测试）
@@ -22,6 +22,7 @@
 
 ### 变更
 
+- 文档中性化清扫：公开仓库措辞不再引用维护者的私人全局配置与其它项目（其它项目至多在 ADR 背景中以「使用者的其它项目」指称，架构决策以通用理由成立）
 - cls 分层目录名改为 `handler / logic / model / repo`（原 `entry / logic / model / infra`），对齐传统三层命名习惯（ADR-0002 2026-11-30 修订）；直接切换、不留旧目录别名，引用分层路径的配置（pyproject 入口点、justfile run）下沉到各变体目录
 
 ## [0.1.0] - 2026-11-09
