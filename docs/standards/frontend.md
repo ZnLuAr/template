@@ -30,10 +30,12 @@
 |---|---|---|---|
 | 测试 | `pnpm test`（vitest run） | @vue/test-utils | @testing-library/react |
 | lint | `pnpm lint` | eslint（flat config） | biome check |
+| 格式检查 | `pnpm fmt:check` | prettier --check | biome format |
 | 格式化 | `pnpm fmt` | prettier --write + eslint --fix | biome check --write |
 | 类型检查 | `pnpm typecheck` | vue-tsc --noEmit | tsc --noEmit |
 | 构建 | `pnpm build` | 类型检查 + vite build → dist/ | 同左 |
 | 开发 | `pnpm dev`（127.0.0.1） | 同左 | 同左 |
+| 一键聚合 | `just check`（装了 just 时） | fmt:check + typecheck + lint + test | 同左 |
 
 依赖升级 = 修改 package.json + 重新生成 `pnpm-lock.yaml`（入库）的一次显式维护，禁止 `^` 范围漂移；CI 装 `--frozen-lockfile`。
 
@@ -41,8 +43,8 @@
 
 | 铁律 | 机器门禁 | 说明 |
 |---|---|---|
-| IO 实现不进 features（组装只在 app） | eslint / biome：`noRestrictedImports`（features 禁 import `shared/api/*`） | 两变体均强制，探针验证过 |
-| IO 只在 shared/api（fetch 全局唯一触点） | vue：eslint `no-restricted-globals`；react：biome `noRestrictedGlobals` | 两变体均强制 |
+| IO 实现不进 features（组装只在 app） | eslint / biome：`noRestrictedImports`（features 禁 import `shared/api`，目录与文件形态均拦） | 两变体均强制，探针验证过 |
+| IO 只在 shared/api（fetch 全局唯一触点） | vue：eslint `no-restricted-globals`（app + features 域）；react：biome `noRestrictedGlobals` | 两变体均强制，探针验证过 |
 | 组件纯展示（props 进、事件出） | 部分：lint 查违规 import；结构纪律靠 review | 无完整静态检查，改动时对照本条自查 |
 | 公开函数显式返回类型 | `pnpm typecheck`（strict） | |
 | 新功能与 bug 修复必须带测试 | `pnpm test`（vitest；CI 门禁） | 测试缺失不被机器发现，交付自查兜底 |

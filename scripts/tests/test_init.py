@@ -208,7 +208,7 @@ class InitSmokeTest(unittest.TestCase):
         )
         self.assertEqual(r.returncode, 2)
 
-
+    def test_rust_layer_reexports(self) -> None:
         # main/tests 用层边界短路径（logic::Greeter、infra::SystemClock），
         # 依赖 mod.rs 的 pub use 再导出；缺失即编译失败（曾为存量 bug）
         for arch, mod_pair in (

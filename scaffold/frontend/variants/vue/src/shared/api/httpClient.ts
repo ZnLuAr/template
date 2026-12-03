@@ -1,5 +1,5 @@
 // 传输层：与后端 HTTP 交互的唯一入口（≈ 后端模板的 repo）。
-// fetch 全局只允许出现在本目录（机器门禁见 eslint 配置与 docs/standards/frontend.md 映射表）；
+// fetch 全局只允许出现在本目录（机器门禁见各变体 lint 配置与 docs/standards/frontend.md 映射表）；
 // features 的端点文件（如 features/<名>/api.ts）只经由这里发请求。
 const BASE = import.meta.env.VITE_API_BASE ?? '/api';
 

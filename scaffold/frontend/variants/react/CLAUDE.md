@@ -6,4 +6,3 @@
 - 常用命令：测试 `pnpm test`；lint `pnpm lint`；类型检查 `pnpm typecheck`；构建 `pnpm build`；开发 `pnpm dev`。
 - 依赖版本一律精确钉死（无 `^`），升级 = 修改 package.json + 重新生成 pnpm-lock.yaml 的一次显式维护。
 - 公开函数显式返回类型；新功能与 bug 修复必须带测试。
-

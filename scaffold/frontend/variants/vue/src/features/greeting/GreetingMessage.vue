@@ -4,5 +4,5 @@ defineProps<{ message: string }>();
 </script>
 
 <template>
-  <p class="greeter">{{ message }}</p>
+  <p class="greeting">{{ message }}</p>
 </template>

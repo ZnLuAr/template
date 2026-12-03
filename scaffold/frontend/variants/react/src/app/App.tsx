@@ -1,7 +1,8 @@
-import { RouterProvider } from "react-router";
-import { router } from "./router";
+import type { ReactNode } from 'react';
+import { RouterProvider } from 'react-router';
+import { router } from './router';
 
-// 应用壳：路由出口；不承载业务（导航在各页面内，或按需加全局布局）。
-export default function App() {
+// 应用壳：路由出口（导航在路由表的布局层）；不承载业务。
+export function App(): ReactNode {
   return <RouterProvider router={router} />;
 }

@@ -247,7 +247,7 @@ def main() -> int:
         fail(f"非法项目名 {name!r}：需匹配 {NAME_RE.pattern}")
     lang = args.lang
     variants = LANG_VARIANTS[lang]
-    variant = args.variant or VARIANT_DEFAULT.get(lang, "cls")
+    variant = args.variant if args.variant is not None else VARIANT_DEFAULT.get(lang, "cls")
     if variant not in variants:
         fail(f"语言 {lang} 的变体值域为 {' / '.join(variants)}，收到 {variant!r}")
 

@@ -14,6 +14,9 @@
 
 ### 修复
 
+- 前端脚手架补审修复（5 组深读审计）：import 门禁补目录形态（`**/shared/api` 本身可绕过文件级 glob）；入口 `main` 移入 `src/app/` 落进 fetch 禁令作用域；biome 格式参数对齐 prettier（单引号 / 80 列，框架无关文件两变体 diff 归零）；vue 侧 CI 补格式检查（`fmt:check`，react 同名 script），react lint/fmt 作用域扩全仓；frontend justfile 补 `check` / `default`（兑现 init 输出的 `just check` 承诺）；react 导航上收 App 壳布局层（裸 `<a>` 整页刷新 → `Link`）、named export、组件与 hook 补显式返回类型；`.gitignore` 补通用尾段
+- 模板 CI 的 frontend 腿在 pnpm/action-setup 处必失败（action 只读仓库根 package.json 的 packageManager，模板根无该文件）——显式 `version` 钉死
+- `test_rust_layer_reexports` 方法头被误删（用例体并入前一测试仍全绿）恢复；`--variant ""` 不再静默落默认变体（`or` 空串 falsy 行为回退）；`docs/standards/general.md` 语言清单补第五篇等文档同步
 - rust 两变体缺层模块 `pub use` 再导出导致 main / tests 短路径解析失败的存量编译断裂（初始提交即存在，结构性门禁不编译代码故未暴露）；约定写入 rust.md，冒烟测试钉住
 - init.py 实例化语义：scaffold 与根资产同名目录合并（`.github/`），同名文件报错拒绝静默覆盖
 

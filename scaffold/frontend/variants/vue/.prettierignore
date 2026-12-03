@@ -1,6 +1,7 @@
 dist
 node_modules
+coverage
 pnpm-lock.yaml
-# 占位符 __project_name__ 会被 prettier 误判为 markdown 粗体重写，md 与配置类文件一律不格式化
+# 项目名占位符（双下划线包裹 project_name）会被 prettier 误判为 markdown 粗体重写，md 一律不格式化
 *.md
 justfile

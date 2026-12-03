@@ -29,7 +29,7 @@ export default defineConfigWithVueTs(
         {
           patterns: [
             {
-              group: ['**/shared/api/*'],
+              group: ['**/shared/api', '**/shared/api/**'],
               message:
                 'IO 实现不进 features：由 app 构造注入（见 docs/standards/frontend.md）。',
             },

@@ -1,6 +1,6 @@
-# __project_name__
+# **project_name**
 
-> TODO: 一句话描述 __project_name__（实例化时替换）。
+> TODO: 一句话描述 **project_name**（实例化时替换）。
 
 React 19 + Vite 多页面应用（`frontend` 语言 · `react` 变体）。
 

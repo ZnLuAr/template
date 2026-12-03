@@ -1,8 +1,8 @@
 # 规范：通用（跨语言）
 
-> status: stable · owner: ZnLuAr · updated: 2026-11-30
+> status: stable · owner: ZnLuAr · updated: 2026-12-03
 
-语言细节见各语言规范：`python.md` / `go.md` / `typescript.md` / `rust.md`（模板含四篇，实例化项目仅保留所用语言）；分层与目录见 [../reference/layout.md](../reference/layout.md)。
+语言细节见各语言规范：`python.md` / `go.md` / `typescript.md` / `rust.md` / `frontend.md`（模板含五篇，实例化项目仅保留所用语言）；分层与目录见 [../reference/layout.md](../reference/layout.md)。
 
 ## Commit
 
@@ -12,7 +12,7 @@
 
 ## 测试
 
-- 新功能与 bug 修复必须带测试：unit 覆盖规则与业务层（cls：model/logic，hex：domain/service，用 fake 替身），integration 覆盖入口层与外部实现层（cls：handler/repo，hex：entry/infra）；
+- 新功能与 bug 修复必须带测试：unit 覆盖规则与业务层（cls：model/logic，hex：domain/service，用 fake 替身；frontend：纯逻辑与 composable/hook），integration 覆盖入口层与外部实现层（cls：handler/repo，hex：entry/infra；frontend：component 组件渲染）；
 - 修复 bug 先写复现用例再修；
 - 交付时如实报告跑过的命令与结果，零匹配不等于通过。
 
@@ -21,7 +21,7 @@
 - [ ] 测试已运行并通过（列出命令）
 - [ ] 对照下方同步契约表，该更新的文档已更新
 - [ ] 新增文档已登记 `docs/index.md`，`check_docs.py` 通过
-- [ ] 分层合规：按本项目变体（cls：model 零 IO；hex：`entry → service → domain`、`infra → domain`，见 `docs/reference/layout.md`）
+- [ ] 分层合规：按本项目变体（cls：model 零 IO；hex：`entry → service → domain`、`infra → domain`；frontend：组装只在 app、IO 只在 shared/api，见 `docs/reference/layout.md` 与 `docs/standards/frontend.md`）
 - [ ] 模板仓库内无占位符残留、无业务代码混入
 - [ ] 规则没有「顺手」抄进 CLAUDE.md 正文（本体只在 docs/，见 ADR-0003）
 

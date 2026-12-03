@@ -1,5 +1,8 @@
 # __project_name__（vue 变体）常用命令；工具链细节见 docs/standards/frontend.md
 
+# 默认：跑测试
+default: test
+
 # 启动开发服务器（127.0.0.1，端口以 vite 输出为准）
 dev:
     pnpm dev
@@ -22,3 +25,10 @@ fmt:
 # 仅类型检查
 typecheck:
     pnpm typecheck
+
+# 一键聚合（CI 同款校验面：格式 + lint + 类型 + 测试）
+check: fmt:check typecheck lint test
+
+# 仅格式检查（prettier --check）
+fmt:check:
+    pnpm fmt:check

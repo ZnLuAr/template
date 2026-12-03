@@ -4,3 +4,13 @@ coverage/
 *.local
 playwright-report/
 test-results/
+
+# 通用（与后端语言脚手架一致）
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/

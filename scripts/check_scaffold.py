@@ -96,9 +96,10 @@ def steps(lang: str, py: Path, arch: str) -> list[tuple[str, list[str], bool]]:
             ("CLI 冒烟", [node, f"dist/{entry_dir}/cli.js", "Ada"], False),
         ]
     if lang == "frontend":
-        pnpm = tool("pnpm")  # 两变体 script 同名（lint/typecheck/test/build），命令无需分叉
+        pnpm = tool("pnpm")  # 两变体 script 同名（fmt:check/lint/typecheck/test/build），命令无需分叉
         return [
             ("安装依赖（锁文件冻结）", [pnpm, "install", "--frozen-lockfile"], False),
+            ("格式检查", [pnpm, "run", "fmt:check"], False),
             ("lint", [pnpm, "run", "lint"], False),
             ("类型检查", [pnpm, "run", "typecheck"], False),
             ("测试", [pnpm, "run", "test"], False),

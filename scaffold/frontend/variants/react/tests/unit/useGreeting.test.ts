@@ -1,7 +1,7 @@
-import { act, renderHook } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
-import type { Clock } from "../../src/features/greeting/clock";
-import { useGreeting } from "../../src/features/greeting/useGreeting";
+import { act, renderHook } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import type { Clock } from '../../src/features/greeting/clock';
+import { useGreeting } from '../../src/features/greeting/useGreeting';
 
 class FakeClock implements Clock {
   constructor(private readonly hour: number) {}
@@ -10,10 +10,10 @@ class FakeClock implements Clock {
   }
 }
 
-describe("useGreeting", () => {
-  it("name 变化时 message 随之重算", () => {
+describe('useGreeting', () => {
+  it('name 变化时 message 随之重算', () => {
     const { result } = renderHook(() => useGreeting(new FakeClock(20)));
-    act(() => result.current.setName("Ada"));
-    expect(result.current.message).toBe("Good evening, Ada.");
+    act(() => result.current.setName('Ada'));
+    expect(result.current.message).toBe('Good evening, Ada.');
   });
 });

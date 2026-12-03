@@ -45,9 +45,12 @@ jobs:
         if: matrix.lang == 'node'
         with:
           node-version: "22"
-      # frontend：pnpm 版本取各变体 package.json 的 packageManager 字段；缓存两份锁文件
+      # frontend：pnpm 显式钉版本（action 只读仓库根 package.json 的 packageManager，
+      # 模板根没有该文件；版本须与各变体 package.json 的 packageManager 保持一致）
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         if: matrix.lang == 'frontend'
+        with:
+          version: "12.10.1"
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         if: matrix.lang == 'frontend'
         with:

@@ -13,6 +13,7 @@
     "test:watch": "vitest",
     "lint": "eslint .",
     "fmt": "prettier --write . && eslint . --fix",
+    "fmt:check": "prettier --check .",
     "typecheck": "vue-tsc --noEmit"
   },
   "engines": {
